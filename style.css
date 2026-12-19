@@ -1,9 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Azeret+Mono:ital,wght@0,100..900;1,100..900&family=Bitcount+Prop+Double:wght@100..900&family=Bitcount+Prop+Single:wght@100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
 
 :root {
-    --primary-color:rgba(255, 255, 255, 0.514);
+    --primary-color: rgba(255, 255, 255, 0.514);
     --back-color: rgba(0, 0, 0, 0.301);
-    --text-color:rgb(255, 255, 255);
+    --text-color: rgb(255, 255, 255);
 }
 
 body {
@@ -21,8 +21,10 @@ body {
     padding: 20px;
 }
 
-.navbar, .content > section, header, footer {
-    background-color:var(--back-color);
+.navbar,
+.content>section,
+header {
+    background-color: var(--back-color);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     padding-left: 20px;
@@ -31,13 +33,38 @@ body {
     border-radius: 10px;
 }
 
+footer {
+    background-color: var(--back-color);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid var(--primary-color);
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    height: 200px;
+}
+
 header {
     font-family: "Bitcount Prop Single", system-ui;
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30%;
+    max-width: 1200px;
+    box-sizing: border-box;
     display: flex;
     justify-content: space-between;
     align-items: center;
     height: 50px;
     user-select: none;
+    border-radius: 100px;
+    padding: 8px 12px;
+}
+
+@media (max-width: 700px) {
+    header {
+        width: 90%;
+    }
 }
 
 header * {
@@ -54,7 +81,7 @@ header * {
     cursor: default;
 }
 
-.buttons button{
+.buttons button {
     font-family: "Bitcount Prop Single", system-ui;
     font-weight: 500;
     background-color: transparent;
@@ -69,7 +96,7 @@ header * {
 }
 
 header a {
-    color:var(--text-color);
+    color: var(--text-color);
     text-decoration: none;
 }
 
@@ -89,18 +116,68 @@ header a:visited {
     color: red;
 }
 
-.intro {
-    margin-left: 5%;
-    margin-top: 3%;
-    margin-bottom: 1.8%;
+.introContainer {
+    display: flex;
+    flex-direction: row;
+    gap: 10vw;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
 }
 
-.intro > h1 {
-    font-size: clamp(37px, 5vw, 50px);
+.intro {
+    margin-top: 3%;
+    margin-bottom: 1.8%;
+    max-width: fit-content;
+}
+
+.intro>h1 {
+    font-size: clamp(30px, 5vw, 70px);
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 10px;
+}
+
+.introduction {
+    font-size: clamp(15px, 2vw, 25px);
+    user-select: none;
+}
+
+.area {
+    font-size: clamp(15px, 2vw, 25px);
+    margin-left: 25px;
+    text-align: right;
+    user-select: none;
 }
 
 .intro h3 {
-    font-size: clamp(15px, 2vw, 20px);
+    font-size: clamp(10px, 2vw, 20px);
+    user-select: none;
+}
+
+.sideImage {
+    width: 40vw;
+}
+
+.navbar {
+    max-width: 204px;
+    height: 488px;
+}
+
+@media (max-width: 555px) {
+    .introContainer {
+        flex-direction: column-reverse;
+    }
+
+    .sideImage {
+        width: 70vw;
+    }
+
+    .content {
+        max-width: none;
+        max-height: none;
+    }
+
 }
 
 .nav h3 {
@@ -117,16 +194,28 @@ header a:visited {
     border-style: none;
     cursor: pointer;
     transition: 0.5s ease;
-    border-radius: 100px;
+    border-radius: 20px;
     border: 1px solid transparent;
-    user-select: none; 
+    user-select: none;
     -webkit-tap-highlight-color: transparent;
+    margin-bottom: 10px;
+}
+
+.nav button.active {
+    background-color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    border-radius: 5px;
 }
 
 .nav Button:hover {
     background-color: var(--primary-color);
     border: 1px solid rgba(0, 0, 0, 0);
-    border-radius: 100px;
+    margin-left: 10px;
+    border-radius: 5px;
+}
+
+.nav Button:hover h3 {
+    margin: 10px;
 }
 
 .navButtons {
@@ -138,7 +227,7 @@ header a:visited {
     margin: 10px;
 }
 
-.content > section > h3{
+.content>section>h3 {
     font-family: "Bitcount Prop Double", system-ui;
     font-weight: 300;
     user-select: none;
@@ -151,8 +240,10 @@ header a:visited {
     flex-wrap: wrap;
 
     max-width: 1400px;
+    margin-top: 100px;
     margin-left: auto;
     margin-right: auto;
+    margin-bottom: 100px;
     height: auto;
     padding-top: 20px;
     padding-bottom: 20px;
@@ -160,6 +251,14 @@ header a:visited {
 }
 
 .content {
+    transition: all 0.3s ease;
+    max-width: 1134px;
+    max-height: 488px;
+    width: 100%;
+    height: 100%;
+}
+
+.content.home-view {
     display: grid;
     flex: 100 1 700px;
     grid-template-columns: 2fr 1fr;
@@ -167,6 +266,25 @@ header a:visited {
     gap: 20px;
     min-width: 0px;
     container-type: inline-size;
+}
+
+.content.single-view {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(350px, 1fr);
+}
+
+.content.single-view>section {
+    display: none;
+}
+
+.content.single-view>section.active {
+    display: flex;
+    flex-direction: column;
+    grid-column: 1 / -1;
+    grid-row: 1 / -1;
+    min-width: 0;
+    min-height: 350px;
+    box-sizing: border-box;
 }
 
 .contact {
@@ -197,7 +315,7 @@ header a:visited {
     padding-bottom: 20px;
 }
 
-.links > div {
+.links>div {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -238,7 +356,7 @@ header a:visited {
 @media (max-width: 900px) {
     .content {
         grid-template-columns: 1fr;
-        grid-template-rows: auto; 
+        grid-template-rows: auto;
     }
 }
 
@@ -262,13 +380,15 @@ hr {
     user-select: none;
 }
 
-@media (max-width: 600px){
-    .cards{
+@media (max-width: 600px) {
+    .cards {
         flex-direction: column;
     }
 }
 
-.card1, .card2, .card3 {
+.card1,
+.card2,
+.card3 {
     width: 100%;
     margin-left: auto;
     margin-right: auto;
@@ -283,14 +403,30 @@ hr {
     width: 98%;
     height: 98%;
     border-radius: 8px;
-    
+
 }
 
-footer {
+.footer-name {
+    width: fit-content;
+    display: flex;
+    flex-direction: row;
     height: 50px;
     align-items: center;
     text-align: center;
     padding: 0px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.footer-name hr {
+    flex: 0 0 auto;
+    width: 16vw;
+    box-sizing: border-box;
+    border: none;
+    border-top: 1px solid #888;
+    margin-top: 10px;
+    margin-left: 10px;
+    margin-right: 10px;
 }
 
 .icons {
@@ -326,6 +462,6 @@ footer {
     transition: 0.3s ease;
 }
 
-.skills img:hover{
+.skills img:hover {
     border: 1px solid var(--primary-color);
 }
